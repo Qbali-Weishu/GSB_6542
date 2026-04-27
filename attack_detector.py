@@ -9,6 +9,7 @@ class AttackDetector:
     def __init__(self, threshold: int = 5, time_window: int = 3600):
         self.threshold = threshold
         self.time_window = timedelta(seconds=time_window)
+        self.time_window_seconds = time_window
 
     def detect(self, entries: List[LogEntry]) -> Dict[str, Any]:
         if not entries:
@@ -34,7 +35,7 @@ class AttackDetector:
         attack_ips = self._identify_attack_ips(failed_entries)
         timeline = self._generate_timeline(sorted_entries)
 
-        targeted_users = self._identify_targeted_users(failed_entries, attack_ips)
+        targeted_users = self._identify_targeted_users(failed_entries)
 
         return {
             "attack_ips": list(attack_ips),
@@ -117,23 +118,22 @@ class AttackDetector:
 
         return attack_ips
 
-    def _identify_targeted_users(self, failed_entries: List[LogEntry], attack_ips: Set[str]) -> Dict[str, Dict[str, Any]]:
+    def _identify_targeted_users(self, failed_entries: List[LogEntry]) -> Dict[str, Dict[str, Any]]:
         user_stats = defaultdict(lambda: {
             "failed_attempts": 0,
-            "attack_ips": set()
+            "source_ips": set()
         })
 
         for entry in failed_entries:
-            if entry.source_ip in attack_ips:
-                stats = user_stats[entry.username]
-                stats["failed_attempts"] += 1
-                stats["attack_ips"].add(entry.source_ip)
+            stats = user_stats[entry.username]
+            stats["failed_attempts"] += 1
+            stats["source_ips"].add(entry.source_ip)
 
         result = {}
         for username, stats in user_stats.items():
             result[username] = {
                 "failed_attempts": stats["failed_attempts"],
-                "attack_ips": list(stats["attack_ips"])
+                "source_ips": list(stats["source_ips"])
             }
 
         return dict(sorted(
@@ -150,9 +150,7 @@ class AttackDetector:
         start_time = sorted_entries[0].timestamp
         end_time = sorted_entries[-1].timestamp
 
-        total_duration = (end_time - start_time).total_seconds()
-
-        bucket_size = self._calculate_dynamic_bucket_size(total_duration)
+        bucket_size = self.time_window
 
         timeline = []
         current_bucket_start = start_time
@@ -182,33 +180,3 @@ class AttackDetector:
             current_bucket_start = bucket_end
 
         return timeline
-
-    def _calculate_dynamic_bucket_size(self, total_duration: float) -> timedelta:
-        if total_duration <= 0:
-            return timedelta(seconds=60)
-
-        if total_duration < 60:
-            num_buckets = 5
-        elif total_duration < 300:
-            num_buckets = 10
-        elif total_duration < 3600:
-            num_buckets = 15
-        elif total_duration < 86400:
-            num_buckets = 20
-        else:
-            num_buckets = 24
-
-        bucket_seconds = total_duration / num_buckets
-
-        if bucket_seconds < 1:
-            bucket_seconds = 1
-        elif bucket_seconds < 60:
-            bucket_seconds = max(1, round(bucket_seconds))
-        elif bucket_seconds < 3600:
-            bucket_seconds = round(bucket_seconds / 60) * 60
-        elif bucket_seconds < 86400:
-            bucket_seconds = round(bucket_seconds / 3600) * 3600
-        else:
-            bucket_seconds = round(bucket_seconds / 86400) * 86400
-
-        return timedelta(seconds=int(bucket_seconds))

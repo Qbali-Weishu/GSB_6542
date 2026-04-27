@@ -32,6 +32,7 @@ class SyntheticLogGenerator:
         self.log_format = log_format.lower()
         self.start_time = start_time or datetime.now()
         self.time_window = timedelta(seconds=time_window)
+        self.time_window_seconds = time_window
         self.threshold = threshold
         self.generated_ips = set()
 
@@ -50,7 +51,7 @@ class SyntheticLogGenerator:
         end_time = self.start_time + self.time_window
 
         normal_entries = self._generate_normal_entries(num_normal_entries, end_time)
-        attack_entries = self._generate_attack_entries(
+        attack_entries = self._generate_attack_entries_uniform(
             num_attack_entries,
             attack_intensity,
             end_time
@@ -73,7 +74,7 @@ class SyntheticLogGenerator:
             "normal_entries": len(normal_entries),
             "attack_entries": len(attack_entries),
             "threshold": self.threshold,
-            "time_window_seconds": self.time_window.total_seconds(),
+            "time_window_seconds": self.time_window_seconds,
             "start_time": actual_start.isoformat(),
             "end_time": actual_end.isoformat(),
             "configured_start_time": self.start_time.isoformat(),
@@ -86,7 +87,7 @@ class SyntheticLogGenerator:
         entries = []
 
         for _ in range(num_entries):
-            time_offset = random.uniform(0, self.time_window.total_seconds())
+            time_offset = random.uniform(0, self.time_window_seconds)
             entry_time = self.start_time + timedelta(seconds=time_offset)
 
             if entry_time > end_time:
@@ -109,7 +110,7 @@ class SyntheticLogGenerator:
 
         return entries
 
-    def _generate_attack_entries(
+    def _generate_attack_entries_uniform(
         self,
         num_entries: int,
         attack_intensity: int,
@@ -119,11 +120,6 @@ class SyntheticLogGenerator:
 
         min_attempts_per_ip = max(self.threshold + 2, attack_intensity)
 
-        attack_start_offset = random.uniform(60, self.time_window.total_seconds() * 0.3)
-        attack_start = self.start_time + timedelta(seconds=attack_start_offset)
-
-        max_attack_duration = self.time_window.total_seconds() * 0.6
-
         for attack_ip in self.attack_ips:
             self.generated_ips.add(attack_ip)
 
@@ -132,31 +128,27 @@ class SyntheticLogGenerator:
                 min_attempts_per_ip + random.randint(10, 30)
             )
 
-            current_attack_time = attack_start
-
+            time_offsets = []
             for i in range(attack_entries_count):
-                time_between = random.uniform(1, 15)
-                current_attack_time += timedelta(seconds=time_between)
+                base_offset = (i / attack_entries_count) * self.time_window_seconds
+                jitter = random.uniform(-self.time_window_seconds * 0.1, self.time_window_seconds * 0.1)
+                offset = max(0, min(self.time_window_seconds - 1, base_offset + jitter))
+                time_offsets.append(offset)
 
-                if current_attack_time > end_time:
-                    remaining_attempts = attack_entries_count - i
-                    if remaining_attempts > 0:
-                        time_available = (end_time - attack_start).total_seconds()
-                        if time_available > 0 and remaining_attempts > 0:
-                            time_between = time_available / remaining_attempts
-                            current_attack_time = attack_start + timedelta(
-                                seconds=i * time_between
-                            )
-                        else:
-                            break
+            time_offsets.sort()
 
-                if current_attack_time > end_time:
-                    break
+            for offset in time_offsets:
+                entry_time = self.start_time + timedelta(seconds=offset)
+
+                if entry_time > end_time:
+                    entry_time = end_time - timedelta(seconds=1)
+                if entry_time < self.start_time:
+                    entry_time = self.start_time
 
                 username = random.choice(self.DICTIONARY_USERS)
 
                 entries.append({
-                    "timestamp": current_attack_time,
+                    "timestamp": entry_time,
                     "ip": attack_ip,
                     "username": username,
                     "success": False,

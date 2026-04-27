@@ -9,6 +9,20 @@ from report_generator import ReportGenerator
 from verifier import Verifier
 
 
+def validate_params(threshold: int, time_window: int) -> bool:
+    valid = True
+
+    if threshold < 1:
+        print(f"错误: threshold 必须至少为 1，当前值: {threshold}", file=sys.stderr)
+        valid = False
+
+    if time_window < 1:
+        print(f"错误: time_window 必须至少为 1 秒，当前值: {time_window}", file=sys.stderr)
+        valid = False
+
+    return valid
+
+
 def main():
     config_loader = ConfigLoader()
 
@@ -17,6 +31,12 @@ def main():
         return
 
     config = config_loader.get_config()
+
+    threshold = config.get('threshold', 5)
+    time_window = config.get('time_window', 3600)
+
+    if not validate_params(threshold, time_window):
+        sys.exit(1)
 
     if config.get('verify'):
         run_verification(config)

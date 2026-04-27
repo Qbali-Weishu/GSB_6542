@@ -196,9 +196,9 @@ class Verifier:
 
         targeted_users = result.get("targeted_users", {})
         if targeted_users:
-            print("受攻击的账户 (按失败次数排序):")
+            print("受攻击的账户 (按失败次数排序 - 所有IP):")
             for username, stats in list(targeted_users.items())[:10]:
-                print(f"  {username}: {stats['failed_attempts']} 次失败尝试 (来自 {len(stats['attack_ips'])} 个IP)")
+                print(f"  {username}: {stats['failed_attempts']} 次失败尝试 (来自 {len(stats['source_ips'])} 个IP)")
             print()
 
         timeline = result.get("timeline", [])
