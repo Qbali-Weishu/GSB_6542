@@ -25,25 +25,36 @@ class SyntheticLogGenerator:
         attack_ips: List[str],
         log_format: str = "linux",
         start_time: datetime = None,
-        time_window: int = 3600
+        time_window: int = 3600,
+        threshold: int = 5
     ):
         self.attack_ips = attack_ips
         self.log_format = log_format.lower()
-        self.start_time = start_time or datetime.now() - timedelta(hours=2)
+        self.start_time = start_time or datetime.now()
         self.time_window = timedelta(seconds=time_window)
+        self.threshold = threshold
         self.generated_ips = set()
 
     def generate(
         self,
         num_normal_entries: int = 50,
         num_attack_entries: int = 100,
-        attack_intensity: int = 20
+        attack_intensity: int = None
     ) -> Tuple[List[str], Dict[str, Any]]:
+        if attack_intensity is None:
+            attack_intensity = max(self.threshold + 5, 20)
+
         self.generated_ips = set()
         log_lines = []
 
-        normal_entries = self._generate_normal_entries(num_normal_entries)
-        attack_entries = self._generate_attack_entries(num_attack_entries, attack_intensity)
+        end_time = self.start_time + self.time_window
+
+        normal_entries = self._generate_normal_entries(num_normal_entries, end_time)
+        attack_entries = self._generate_attack_entries(
+            num_attack_entries,
+            attack_intensity,
+            end_time
+        )
 
         all_entries = normal_entries + attack_entries
         all_entries.sort(key=lambda x: x["timestamp"])
@@ -52,25 +63,34 @@ class SyntheticLogGenerator:
             log_line = self._format_log_entry(entry)
             log_lines.append(log_line)
 
+        actual_start = min((e["timestamp"] for e in all_entries), default=self.start_time)
+        actual_end = max((e["timestamp"] for e in all_entries), default=end_time)
+
         metadata = {
             "attack_ips": self.attack_ips.copy(),
             "normal_ips_used": list(self.generated_ips - set(self.attack_ips)),
             "total_entries": len(all_entries),
             "normal_entries": len(normal_entries),
             "attack_entries": len(attack_entries),
-            "start_time": self.start_time.isoformat(),
-            "end_time": (self.start_time + self.time_window).isoformat()
+            "threshold": self.threshold,
+            "time_window_seconds": self.time_window.total_seconds(),
+            "start_time": actual_start.isoformat(),
+            "end_time": actual_end.isoformat(),
+            "configured_start_time": self.start_time.isoformat(),
+            "configured_end_time": end_time.isoformat()
         }
 
         return log_lines, metadata
 
-    def _generate_normal_entries(self, num_entries: int) -> List[Dict[str, Any]]:
+    def _generate_normal_entries(self, num_entries: int, end_time: datetime) -> List[Dict[str, Any]]:
         entries = []
-        current_time = self.start_time
 
         for _ in range(num_entries):
             time_offset = random.uniform(0, self.time_window.total_seconds())
-            entry_time = current_time + timedelta(seconds=time_offset)
+            entry_time = self.start_time + timedelta(seconds=time_offset)
+
+            if entry_time > end_time:
+                entry_time = end_time - timedelta(seconds=random.uniform(1, 60))
 
             ip = random.choice(self.NORMAL_IPS)
             self.generated_ips.add(ip)
@@ -92,29 +112,45 @@ class SyntheticLogGenerator:
     def _generate_attack_entries(
         self,
         num_entries: int,
-        attack_intensity: int
+        attack_intensity: int,
+        end_time: datetime
     ) -> List[Dict[str, Any]]:
         entries = []
 
-        attack_start = self.start_time + timedelta(
-            seconds=random.uniform(60, self.time_window.total_seconds() / 2)
-        )
+        min_attempts_per_ip = max(self.threshold + 2, attack_intensity)
+
+        attack_start_offset = random.uniform(60, self.time_window.total_seconds() * 0.3)
+        attack_start = self.start_time + timedelta(seconds=attack_start_offset)
+
+        max_attack_duration = self.time_window.total_seconds() * 0.6
 
         for attack_ip in self.attack_ips:
             self.generated_ips.add(attack_ip)
 
             attack_entries_count = random.randint(
-                max(attack_intensity, num_entries // len(self.attack_ips)),
-                num_entries // len(self.attack_ips) + attack_intensity
+                min_attempts_per_ip,
+                min_attempts_per_ip + random.randint(10, 30)
             )
 
             current_attack_time = attack_start
 
             for i in range(attack_entries_count):
-                time_between = random.uniform(1, 30)
+                time_between = random.uniform(1, 15)
                 current_attack_time += timedelta(seconds=time_between)
 
-                if current_attack_time > self.start_time + self.time_window:
+                if current_attack_time > end_time:
+                    remaining_attempts = attack_entries_count - i
+                    if remaining_attempts > 0:
+                        time_available = (end_time - attack_start).total_seconds()
+                        if time_available > 0 and remaining_attempts > 0:
+                            time_between = time_available / remaining_attempts
+                            current_attack_time = attack_start + timedelta(
+                                seconds=i * time_between
+                            )
+                        else:
+                            break
+
+                if current_attack_time > end_time:
                     break
 
                 username = random.choice(self.DICTIONARY_USERS)
@@ -149,19 +185,19 @@ class SyntheticLogGenerator:
 
         if success:
             return (
-                f"{month_name}  {day} {time_str} server sshd[12345]: "
-                f"Accepted password for {username} from {ip} port 22 ssh2"
+                f"{month_name}  {day} {time_str} server sshd[{random.randint(1000, 99999)}]: "
+                f"Accepted password for {username} from {ip} port {random.randint(1024, 65535)} ssh2"
             )
         else:
             if random.random() < 0.5:
                 return (
-                    f"{month_name}  {day} {time_str} server sshd[12345]: "
-                    f"Failed password for {username} from {ip} port 22 ssh2"
+                    f"{month_name}  {day} {time_str} server sshd[{random.randint(1000, 99999)}]: "
+                    f"Failed password for {username} from {ip} port {random.randint(1024, 65535)} ssh2"
                 )
             else:
                 return (
-                    f"{month_name}  {day} {time_str} server sshd[12345]: "
-                    f"Failed password for invalid user {username} from {ip} port 22 ssh2"
+                    f"{month_name}  {day} {time_str} server sshd[{random.randint(1000, 99999)}]: "
+                    f"Failed password for invalid user {username} from {ip} port {random.randint(1024, 65535)} ssh2"
                 )
 
     def _format_windows_security_log(self, entry: Dict[str, Any]) -> str:
@@ -178,7 +214,7 @@ class SyntheticLogGenerator:
         return (
             f"{time_str} EventID: {event_id} Status: {status} "
             f"TargetUserName: {username} IpAddress: {ip} "
-            f"LogonType: 3 WorkstationName: WORKSTATION"
+            f"LogonType: 3 WorkstationName: WORKSTATION-{random.randint(1, 100)}"
         )
 
     def write_log_file(self, file_path: str, log_lines: List[str]) -> None:

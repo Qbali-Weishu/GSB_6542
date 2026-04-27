@@ -50,24 +50,40 @@ class ConfigLoader:
             self.parse_args()
 
         config = {}
-        for key in self.config_schema.keys():
+        for key, schema_value in self.config_schema.items():
+            default_value = schema_value.get('default', '')
+
             value = getattr(self.args, key.replace('-', '_'), None)
+
+            if value is None or value == '' or value == default_value:
+                value = default_value
 
             if key == 'threshold':
                 try:
-                    value = int(value)
+                    if value == '':
+                        value = 5
+                    else:
+                        value = int(value)
                 except (TypeError, ValueError):
                     value = 5
             elif key == 'time_window':
                 try:
-                    value = int(value)
+                    if value == '':
+                        value = 3600
+                    else:
+                        value = int(value)
                 except (TypeError, ValueError):
                     value = 3600
             elif key == 'attack_ips':
-                if isinstance(value, str) and value:
-                    value = [ip.strip() for ip in value.split(',')]
-                else:
-                    value = []
+                if isinstance(value, str):
+                    if value:
+                        value = [ip.strip() for ip in value.split(',') if ip.strip()]
+                    else:
+                        schema_default = self.config_schema.get(key, {}).get('default', '')
+                        if schema_default:
+                            value = [ip.strip() for ip in schema_default.split(',') if ip.strip()]
+                        else:
+                            value = []
 
             config[key] = value
 

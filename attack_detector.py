@@ -16,6 +16,7 @@ class AttackDetector:
                 "attack_ips": [],
                 "ip_stats": {},
                 "timeline": [],
+                "targeted_users": {},
                 "summary": {
                     "total_entries": 0,
                     "failed_attempts": 0,
@@ -151,12 +152,7 @@ class AttackDetector:
 
         total_duration = (end_time - start_time).total_seconds()
 
-        if total_duration < self.time_window.total_seconds():
-            bucket_size = self.time_window
-        else:
-            num_buckets = min(20, max(5, int(total_duration / self.time_window.total_seconds())))
-            bucket_seconds = total_duration / num_buckets
-            bucket_size = timedelta(seconds=bucket_seconds)
+        bucket_size = self._calculate_dynamic_bucket_size(total_duration)
 
         timeline = []
         current_bucket_start = start_time
@@ -177,6 +173,7 @@ class AttackDetector:
             timeline.append({
                 "bucket_start": current_bucket_start.isoformat(),
                 "bucket_end": bucket_end.isoformat(),
+                "bucket_size_seconds": int(bucket_size.total_seconds()),
                 "failed_attempts": failed_count,
                 "successful_attempts": success_count,
                 "unique_ips": len(bucket_ips)
@@ -185,3 +182,33 @@ class AttackDetector:
             current_bucket_start = bucket_end
 
         return timeline
+
+    def _calculate_dynamic_bucket_size(self, total_duration: float) -> timedelta:
+        if total_duration <= 0:
+            return timedelta(seconds=60)
+
+        if total_duration < 60:
+            num_buckets = 5
+        elif total_duration < 300:
+            num_buckets = 10
+        elif total_duration < 3600:
+            num_buckets = 15
+        elif total_duration < 86400:
+            num_buckets = 20
+        else:
+            num_buckets = 24
+
+        bucket_seconds = total_duration / num_buckets
+
+        if bucket_seconds < 1:
+            bucket_seconds = 1
+        elif bucket_seconds < 60:
+            bucket_seconds = max(1, round(bucket_seconds))
+        elif bucket_seconds < 3600:
+            bucket_seconds = round(bucket_seconds / 60) * 60
+        elif bucket_seconds < 86400:
+            bucket_seconds = round(bucket_seconds / 3600) * 3600
+        else:
+            bucket_seconds = round(bucket_seconds / 86400) * 86400
+
+        return timedelta(seconds=int(bucket_seconds))

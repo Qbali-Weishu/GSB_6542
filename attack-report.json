@@ -1,10 +1,10 @@
 {
-  "verification_time": "2026-04-27T20:44:24.436916",
+  "verification_time": "2026-04-27T21:13:22.147691",
   "success": true,
   "metrics": {
     "true_positives": [
-      "10.0.0.50",
-      "192.168.1.100"
+      "192.168.1.100",
+      "10.0.0.50"
     ],
     "false_positives": [],
     "false_negatives": [],
@@ -13,49 +13,47 @@
     "f1_score": 1.0
   },
   "expected_ips": [
-    "10.0.0.50",
-    "192.168.1.100"
+    "192.168.1.100",
+    "10.0.0.50"
   ],
   "detected_ips": [
-    "10.0.0.50",
-    "192.168.1.100"
+    "192.168.1.100",
+    "10.0.0.50"
   ],
   "attack_ip_details": {
-    "10.0.0.50": {
-      "detected": true,
-      "failed_attempts": 52,
-      "successful_attempts": 0,
-      "usernames_tried": [
-        "oracle",
-        "ftp",
-        "root",
-        "guest",
-        "test",
-        "user",
-        "postgres",
-        "mysql",
-        "admin"
-      ],
-      "first_seen": "2026-04-27T19:11:03",
-      "last_seen": "2026-04-27T19:24:36"
-    },
     "192.168.1.100": {
       "detected": true,
-      "failed_attempts": 50,
+      "failed_attempts": 17,
       "successful_attempts": 0,
       "usernames_tried": [
-        "oracle",
         "ftp",
-        "root",
         "guest",
+        "admin",
+        "mysql",
+        "postgres",
         "test",
         "user",
-        "postgres",
-        "mysql",
-        "admin"
+        "www-data",
+        "root"
       ],
-      "first_seen": "2026-04-27T19:11:25",
-      "last_seen": "2026-04-27T19:24:25"
+      "first_seen": "2026-04-27T21:19:11",
+      "last_seen": "2026-04-27T21:21:33"
+    },
+    "10.0.0.50": {
+      "detected": true,
+      "failed_attempts": 11,
+      "successful_attempts": 0,
+      "usernames_tried": [
+        "guest",
+        "ftp",
+        "admin",
+        "oracle",
+        "mysql",
+        "test",
+        "www-data"
+      ],
+      "first_seen": "2026-04-27T21:19:04",
+      "last_seen": "2026-04-27T21:20:31"
     }
   },
   "metadata": {
@@ -64,25 +62,219 @@
       "10.0.0.50"
     ],
     "normal_ips_used": [
+      "10.0.0.1",
+      "172.16.0.11",
+      "192.168.1.10",
+      "10.0.0.2",
       "192.168.1.11",
       "10.0.0.3",
       "172.16.0.10",
-      "192.168.1.12",
-      "10.0.0.1",
-      "10.0.0.2",
-      "172.16.0.11",
-      "192.168.1.10"
+      "192.168.1.12"
     ],
-    "total_entries": 160,
+    "total_entries": 78,
     "normal_entries": 50,
-    "attack_entries": 110,
-    "start_time": "2026-04-27T18:44:24.433839",
-    "end_time": "2026-04-27T19:44:24.433839"
+    "attack_entries": 28,
+    "threshold": 5,
+    "time_window_seconds": 3600.0,
+    "start_time": "2026-04-27T21:13:40.962970",
+    "end_time": "2026-04-27T22:12:06.207194",
+    "configured_start_time": "2026-04-27T21:13:22.144394",
+    "configured_end_time": "2026-04-27T22:13:22.144394"
   },
   "analysis_summary": {
-    "total_entries": 152,
-    "failed_attempts": 105,
-    "successful_attempts": 47,
+    "total_entries": 78,
+    "failed_attempts": 33,
+    "successful_attempts": 45,
     "attack_ips_count": 2
+  },
+  "timeline": [
+    {
+      "bucket_start": "2026-04-27T21:13:40",
+      "bucket_end": "2026-04-27T21:17:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 2,
+      "unique_ips": 2
+    },
+    {
+      "bucket_start": "2026-04-27T21:17:40",
+      "bucket_end": "2026-04-27T21:21:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 28,
+      "successful_attempts": 5,
+      "unique_ips": 6
+    },
+    {
+      "bucket_start": "2026-04-27T21:21:40",
+      "bucket_end": "2026-04-27T21:25:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 6,
+      "unique_ips": 4
+    },
+    {
+      "bucket_start": "2026-04-27T21:25:40",
+      "bucket_end": "2026-04-27T21:29:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 4,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T21:29:40",
+      "bucket_end": "2026-04-27T21:33:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 1,
+      "successful_attempts": 2,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T21:33:40",
+      "bucket_end": "2026-04-27T21:37:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 3,
+      "unique_ips": 2
+    },
+    {
+      "bucket_start": "2026-04-27T21:37:40",
+      "bucket_end": "2026-04-27T21:41:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 1,
+      "successful_attempts": 3,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T21:41:40",
+      "bucket_end": "2026-04-27T21:45:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 2,
+      "successful_attempts": 0,
+      "unique_ips": 2
+    },
+    {
+      "bucket_start": "2026-04-27T21:45:40",
+      "bucket_end": "2026-04-27T21:49:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 2,
+      "unique_ips": 2
+    },
+    {
+      "bucket_start": "2026-04-27T21:49:40",
+      "bucket_end": "2026-04-27T21:53:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 3,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T21:53:40",
+      "bucket_end": "2026-04-27T21:57:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 3,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T21:57:40",
+      "bucket_end": "2026-04-27T22:01:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 2,
+      "unique_ips": 2
+    },
+    {
+      "bucket_start": "2026-04-27T22:01:40",
+      "bucket_end": "2026-04-27T22:05:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 5,
+      "unique_ips": 4
+    },
+    {
+      "bucket_start": "2026-04-27T22:05:40",
+      "bucket_end": "2026-04-27T22:09:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 0,
+      "successful_attempts": 3,
+      "unique_ips": 3
+    },
+    {
+      "bucket_start": "2026-04-27T22:09:40",
+      "bucket_end": "2026-04-27T22:13:40",
+      "bucket_size_seconds": 240,
+      "failed_attempts": 1,
+      "successful_attempts": 2,
+      "unique_ips": 3
+    }
+  ],
+  "targeted_users": {
+    "mysql": {
+      "failed_attempts": 5,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "admin": {
+      "failed_attempts": 4,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "test": {
+      "failed_attempts": 4,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "www-data": {
+      "failed_attempts": 3,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "guest": {
+      "failed_attempts": 3,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "user": {
+      "failed_attempts": 3,
+      "attack_ips": [
+        "192.168.1.100"
+      ]
+    },
+    "postgres": {
+      "failed_attempts": 2,
+      "attack_ips": [
+        "192.168.1.100"
+      ]
+    },
+    "ftp": {
+      "failed_attempts": 2,
+      "attack_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "root": {
+      "failed_attempts": 1,
+      "attack_ips": [
+        "192.168.1.100"
+      ]
+    },
+    "oracle": {
+      "failed_attempts": 1,
+      "attack_ips": [
+        "10.0.0.50"
+      ]
+    }
   }
 }

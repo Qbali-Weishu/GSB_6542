@@ -1,4 +1,5 @@
 import json
+import sys
 from typing import List, Dict, Any, Set
 from datetime import datetime
 
@@ -24,12 +25,20 @@ class Verifier:
         synth_log_path: str,
         num_normal_entries: int = 50,
         num_attack_entries: int = 100,
-        attack_intensity: int = 20
+        attack_intensity: int = None
     ) -> Dict[str, Any]:
+        if not attack_ips:
+            print("错误: 未提供攻击IP列表", file=sys.stderr)
+            return {
+                "success": False,
+                "error": "未提供攻击IP列表"
+            }
+
         generator = SyntheticLogGenerator(
             attack_ips=attack_ips,
             log_format=self.log_format,
-            time_window=self.time_window
+            time_window=self.time_window,
+            threshold=self.threshold
         )
 
         log_lines, metadata = generator.generate(
@@ -40,8 +49,25 @@ class Verifier:
 
         generator.write_log_file(synth_log_path, log_lines)
 
+        actual_attack_entries = metadata.get('attack_entries', 0)
+        attack_ips_count = len(attack_ips)
+        avg_attempts_per_ip = actual_attack_entries // attack_ips_count if attack_ips_count > 0 else 0
+
+        if avg_attempts_per_ip < self.threshold:
+            print(f"警告: 平均每个攻击IP的尝试次数({avg_attempts_per_ip})低于阈值({self.threshold})", file=sys.stderr)
+
         parser = LogParser(log_format=self.log_format)
         entries = parser.parse_file(synth_log_path)
+
+        if not entries:
+            print("错误: 未能解析任何日志条目", file=sys.stderr)
+            return {
+                "success": False,
+                "error": "未能解析任何日志条目",
+                "metadata": metadata
+            }
+
+        print(f"成功解析 {len(entries)} 条日志条目")
 
         detector = AttackDetector(
             threshold=self.threshold,
@@ -113,7 +139,9 @@ class Verifier:
             "detected_ips": list(detected_ips),
             "attack_ip_details": attack_ip_details,
             "metadata": metadata,
-            "analysis_summary": analysis_result.get("summary", {})
+            "analysis_summary": analysis_result.get("summary", {}),
+            "timeline": analysis_result.get("timeline", []),
+            "targeted_users": analysis_result.get("targeted_users", {})
         }
 
     def print_verification_report(self, result: Dict[str, Any]) -> None:
@@ -121,6 +149,10 @@ class Verifier:
         print("暴力破解检测验证报告")
         print("=" * 80)
         print()
+
+        if result.get("error"):
+            print(f"验证失败: {result.get('error')}")
+            return
 
         success = result.get("success", False)
         print(f"验证结果: {'✅ 通过' if success else '❌ 失败'}")
@@ -162,12 +194,35 @@ class Verifier:
         print(f"  检测到的攻击IP数: {summary.get('attack_ips_count', 0)}")
         print()
 
+        targeted_users = result.get("targeted_users", {})
+        if targeted_users:
+            print("受攻击的账户 (按失败次数排序):")
+            for username, stats in list(targeted_users.items())[:10]:
+                print(f"  {username}: {stats['failed_attempts']} 次失败尝试 (来自 {len(stats['attack_ips'])} 个IP)")
+            print()
+
+        timeline = result.get("timeline", [])
+        if timeline:
+            print("时间轴趋势 (动态桶大小):")
+            for bucket in timeline[:10]:
+                start = bucket.get("bucket_start", "")[:19]
+                failed = bucket.get("failed_attempts", 0)
+                success = bucket.get("successful_attempts", 0)
+                bucket_size = bucket.get("bucket_size_seconds", 0)
+                print(f"  {start} (桶大小: {bucket_size}秒): 失败={failed}, 成功={success}")
+            if len(timeline) > 10:
+                print(f"  ... 还有 {len(timeline) - 10} 个桶")
+            print()
+
         metadata = result.get("metadata", {})
         print("合成日志元数据:")
         print(f"  预设攻击IP: {metadata.get('attack_ips', [])}")
         print(f"  正常IP: {metadata.get('normal_ips_used', [])}")
         print(f"  总条目数: {metadata.get('total_entries', 0)}")
-        print(f"  时间范围: {metadata.get('start_time', '')} 到 {metadata.get('end_time', '')}")
+        print(f"  阈值: {metadata.get('threshold', 'N/A')}")
+        print(f"  时间窗口: {metadata.get('time_window_seconds', 'N/A')}秒")
+        print(f"  配置时间范围: {metadata.get('configured_start_time', '')} 到 {metadata.get('configured_end_time', '')}")
+        print(f"  实际时间范围: {metadata.get('start_time', '')} 到 {metadata.get('end_time', '')}")
         print()
         print("=" * 80)
 
