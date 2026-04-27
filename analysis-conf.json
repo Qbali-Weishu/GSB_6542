@@ -1,0 +1,42 @@
+{
+  "log_file": {
+    "keyword": "--log-file",
+    "desc": "日志文件路径",
+    "default": ""
+  },
+  "log_format": {
+    "keyword": "--log-format",
+    "desc": "日志格式，支持 linux (auth.log) 和 windows (安全日志)",
+    "default": "linux"
+  },
+  "threshold": {
+    "keyword": "--threshold",
+    "desc": "失败次数阈值，超过此值标记为攻击源",
+    "default": "5"
+  },
+  "time_window": {
+    "keyword": "--time-window",
+    "desc": "时间窗口（秒），用于统计一段时间内的失败次数",
+    "default": "3600"
+  },
+  "report_path": {
+    "keyword": "--report-path",
+    "desc": "输出报告路径",
+    "default": "./attack-report.json"
+  },
+  "synth_log_path": {
+    "keyword": "--synth-log-path",
+    "desc": "合成日志文件路径（用于验证）",
+    "default": "./synthetic.log"
+  },
+  "attack_ips": {
+    "keyword": "--attack-ips",
+    "desc": "预设攻击IP列表（用于验证，逗号分隔）",
+    "default": "192.168.1.100,10.0.0.50"
+  },
+  "verify": {
+    "keyword": "--verify",
+    "desc": "是否运行验证模式",
+    "default": "false"
+  }
+}

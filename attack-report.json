@@ -1,0 +1,186 @@
+{
+  "verification_time": "2026-04-27T21:32:38.138889",
+  "success": true,
+  "metrics": {
+    "true_positives": [
+      "192.168.1.100",
+      "10.0.0.50"
+    ],
+    "false_positives": [],
+    "false_negatives": [],
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1_score": 1.0
+  },
+  "expected_ips": [
+    "192.168.1.100",
+    "10.0.0.50"
+  ],
+  "detected_ips": [
+    "192.168.1.100",
+    "10.0.0.50"
+  ],
+  "attack_ip_details": {
+    "192.168.1.100": {
+      "detected": true,
+      "failed_attempts": 34,
+      "successful_attempts": 0,
+      "usernames_tried": [
+        "user",
+        "oracle",
+        "www-data",
+        "postgres",
+        "root",
+        "test",
+        "mysql",
+        "admin",
+        "guest",
+        "ftp"
+      ],
+      "first_seen": "2026-04-27T21:32:38",
+      "last_seen": "2026-04-27T22:29:26"
+    },
+    "10.0.0.50": {
+      "detected": true,
+      "failed_attempts": 28,
+      "successful_attempts": 0,
+      "usernames_tried": [
+        "user",
+        "oracle",
+        "www-data",
+        "postgres",
+        "root",
+        "test",
+        "mysql",
+        "admin",
+        "guest",
+        "ftp"
+      ],
+      "first_seen": "2026-04-27T21:32:38",
+      "last_seen": "2026-04-27T22:30:43"
+    }
+  },
+  "metadata": {
+    "attack_ips": [
+      "192.168.1.100",
+      "10.0.0.50"
+    ],
+    "normal_ips_used": [
+      "10.0.0.1",
+      "10.0.0.2",
+      "192.168.1.11",
+      "192.168.1.12",
+      "172.16.0.11",
+      "10.0.0.3",
+      "192.168.1.10",
+      "172.16.0.10"
+    ],
+    "total_entries": 112,
+    "normal_entries": 50,
+    "attack_entries": 62,
+    "threshold": 5,
+    "time_window_seconds": 3600,
+    "start_time": "2026-04-27T21:32:38.132642",
+    "end_time": "2026-04-27T22:31:51.489326",
+    "configured_start_time": "2026-04-27T21:32:38.132642",
+    "configured_end_time": "2026-04-27T22:32:38.132642"
+  },
+  "analysis_summary": {
+    "total_entries": 112,
+    "failed_attempts": 68,
+    "successful_attempts": 44,
+    "attack_ips_count": 2
+  },
+  "timeline": [
+    {
+      "bucket_start": "2026-04-27T21:32:38",
+      "bucket_end": "2026-04-27T22:32:38",
+      "bucket_size_seconds": 3600,
+      "failed_attempts": 68,
+      "successful_attempts": 44,
+      "unique_ips": 10
+    }
+  ],
+  "targeted_users": {
+    "mysql": {
+      "failed_attempts": 11,
+      "source_ips": [
+        "10.0.0.50",
+        "192.168.1.100"
+      ]
+    },
+    "admin": {
+      "failed_attempts": 8,
+      "source_ips": [
+        "192.168.1.100",
+        "10.0.0.1",
+        "10.0.0.50"
+      ]
+    },
+    "guest": {
+      "failed_attempts": 8,
+      "source_ips": [
+        "10.0.0.2",
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "ftp": {
+      "failed_attempts": 7,
+      "source_ips": [
+        "10.0.0.50",
+        "192.168.1.100"
+      ]
+    },
+    "user": {
+      "failed_attempts": 6,
+      "source_ips": [
+        "10.0.0.50",
+        "192.168.1.100"
+      ]
+    },
+    "www-data": {
+      "failed_attempts": 6,
+      "source_ips": [
+        "10.0.0.50",
+        "192.168.1.100"
+      ]
+    },
+    "test": {
+      "failed_attempts": 5,
+      "source_ips": [
+        "10.0.0.50",
+        "192.168.1.100"
+      ]
+    },
+    "root": {
+      "failed_attempts": 5,
+      "source_ips": [
+        "10.0.0.3",
+        "10.0.0.2",
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "oracle": {
+      "failed_attempts": 5,
+      "source_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "postgres": {
+      "failed_attempts": 5,
+      "source_ips": [
+        "192.168.1.100",
+        "10.0.0.50"
+      ]
+    },
+    "user1": {
+      "failed_attempts": 2,
+      "source_ips": [
+        "192.168.1.12"
+      ]
+    }
+  }
+}
