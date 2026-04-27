@@ -1,0 +1,78 @@
+Apr  27 21:13:40 server sshd[18036]: Accepted password for user2 from 172.16.0.10 port 4777 ssh2
+Apr  27 21:14:39 server sshd[48449]: Accepted password for developer from 192.168.1.11 port 7486 ssh2
+Apr  27 21:18:15 server sshd[84028]: Accepted password for sysadmin from 10.0.0.1 port 18978 ssh2
+Apr  27 21:19:03 server sshd[32331]: Accepted password for admin from 10.0.0.3 port 19354 ssh2
+Apr  27 21:19:04 server sshd[6874]: Failed password for www-data from 10.0.0.50 port 10343 ssh2
+Apr  27 21:19:11 server sshd[85400]: Failed password for guest from 10.0.0.50 port 58096 ssh2
+Apr  27 21:19:11 server sshd[54304]: Failed password for invalid user root from 192.168.1.100 port 28994 ssh2
+Apr  27 21:19:16 server sshd[50209]: Failed password for invalid user user from 192.168.1.100 port 4974 ssh2
+Apr  27 21:19:20 server sshd[67777]: Failed password for admin from 10.0.0.50 port 15633 ssh2
+Apr  27 21:19:26 server sshd[22491]: Failed password for invalid user test from 192.168.1.100 port 21774 ssh2
+Apr  27 21:19:31 server sshd[89997]: Failed password for mysql from 10.0.0.50 port 61602 ssh2
+Apr  27 21:19:36 server sshd[3481]: Failed password for www-data from 192.168.1.100 port 48912 ssh2
+Apr  27 21:19:44 server sshd[55502]: Failed password for invalid user test from 10.0.0.50 port 63577 ssh2
+Apr  27 21:19:49 server sshd[31256]: Failed password for invalid user www-data from 10.0.0.50 port 1635 ssh2
+Apr  27 21:19:49 server sshd[58513]: Failed password for test from 192.168.1.100 port 59444 ssh2
+Apr  27 21:19:50 server sshd[71806]: Failed password for postgres from 192.168.1.100 port 38190 ssh2
+Apr  27 21:19:52 server sshd[99835]: Failed password for invalid user oracle from 10.0.0.50 port 43557 ssh2
+Apr  27 21:19:59 server sshd[83560]: Failed password for invalid user user from 192.168.1.100 port 33009 ssh2
+Apr  27 21:20:00 server sshd[97377]: Failed password for invalid user ftp from 10.0.0.50 port 55199 ssh2
+Apr  27 21:20:05 server sshd[60365]: Failed password for invalid user admin from 192.168.1.100 port 48024 ssh2
+Apr  27 21:20:07 server sshd[35010]: Failed password for mysql from 10.0.0.50 port 50754 ssh2
+Apr  27 21:20:14 server sshd[37704]: Failed password for invalid user test from 192.168.1.100 port 4581 ssh2
+Apr  27 21:20:18 server sshd[92980]: Failed password for admin from 10.0.0.50 port 2991 ssh2
+Apr  27 21:20:26 server sshd[10672]: Failed password for invalid user ftp from 192.168.1.100 port 8282 ssh2
+Apr  27 21:20:31 server sshd[25210]: Failed password for invalid user mysql from 10.0.0.50 port 32197 ssh2
+Apr  27 21:20:38 server sshd[66297]: Failed password for invalid user postgres from 192.168.1.100 port 31703 ssh2
+Apr  27 21:20:38 server sshd[55933]: Accepted password for root from 192.168.1.11 port 28124 ssh2
+Apr  27 21:20:46 server sshd[75206]: Accepted password for user2 from 10.0.0.3 port 18691 ssh2
+Apr  27 21:20:49 server sshd[18471]: Failed password for guest from 192.168.1.100 port 38683 ssh2
+Apr  27 21:20:54 server sshd[38500]: Failed password for admin from 192.168.1.100 port 27255 ssh2
+Apr  27 21:21:04 server sshd[87419]: Failed password for mysql from 192.168.1.100 port 65238 ssh2
+Apr  27 21:21:10 server sshd[32427]: Accepted password for root from 10.0.0.2 port 55233 ssh2
+Apr  27 21:21:16 server sshd[86299]: Failed password for user from 192.168.1.100 port 18467 ssh2
+Apr  27 21:21:19 server sshd[60760]: Failed password for guest from 192.168.1.100 port 1070 ssh2
+Apr  27 21:21:33 server sshd[36186]: Failed password for mysql from 192.168.1.100 port 13674 ssh2
+Apr  27 21:22:56 server sshd[57534]: Accepted password for guest from 10.0.0.1 port 46470 ssh2
+Apr  27 21:23:23 server sshd[88476]: Accepted password for user2 from 192.168.1.11 port 58175 ssh2
+Apr  27 21:24:13 server sshd[65036]: Accepted password for guest from 10.0.0.1 port 53257 ssh2
+Apr  27 21:24:31 server sshd[33467]: Accepted password for testuser from 10.0.0.3 port 18491 ssh2
+Apr  27 21:24:58 server sshd[94382]: Accepted password for sysadmin from 192.168.1.12 port 34000 ssh2
+Apr  27 21:25:01 server sshd[85098]: Accepted password for user2 from 10.0.0.3 port 5793 ssh2
+Apr  27 21:26:11 server sshd[43036]: Accepted password for user1 from 192.168.1.12 port 33075 ssh2
+Apr  27 21:28:15 server sshd[68440]: Accepted password for sysadmin from 192.168.1.11 port 47023 ssh2
+Apr  27 21:28:36 server sshd[23156]: Accepted password for guest from 192.168.1.12 port 62741 ssh2
+Apr  27 21:28:44 server sshd[22824]: Accepted password for guest from 10.0.0.1 port 13809 ssh2
+Apr  27 21:32:05 server sshd[34627]: Accepted password for guest from 172.16.0.10 port 12522 ssh2
+Apr  27 21:32:50 server sshd[56949]: Failed password for invalid user testuser from 10.0.0.1 port 29997 ssh2
+Apr  27 21:33:05 server sshd[57212]: Accepted password for guest from 192.168.1.11 port 56122 ssh2
+Apr  27 21:34:07 server sshd[95659]: Accepted password for user1 from 10.0.0.2 port 15374 ssh2
+Apr  27 21:35:07 server sshd[55782]: Accepted password for sysadmin from 10.0.0.1 port 55495 ssh2
+Apr  27 21:36:55 server sshd[82885]: Accepted password for root from 10.0.0.2 port 60523 ssh2
+Apr  27 21:38:09 server sshd[45597]: Failed password for sysadmin from 192.168.1.10 port 48991 ssh2
+Apr  27 21:39:17 server sshd[78644]: Accepted password for guest from 192.168.1.11 port 57446 ssh2
+Apr  27 21:40:14 server sshd[99588]: Accepted password for developer from 192.168.1.11 port 44518 ssh2
+Apr  27 21:41:01 server sshd[89441]: Accepted password for root from 10.0.0.2 port 50728 ssh2
+Apr  27 21:41:57 server sshd[34990]: Failed password for root from 192.168.1.10 port 17571 ssh2
+Apr  27 21:41:58 server sshd[52274]: Failed password for invalid user guest from 172.16.0.11 port 20255 ssh2
+Apr  27 21:47:40 server sshd[90911]: Accepted password for user2 from 10.0.0.3 port 26610 ssh2
+Apr  27 21:48:28 server sshd[50851]: Accepted password for testuser from 172.16.0.11 port 32636 ssh2
+Apr  27 21:50:11 server sshd[93627]: Accepted password for admin from 192.168.1.10 port 9276 ssh2
+Apr  27 21:51:24 server sshd[73672]: Accepted password for root from 172.16.0.10 port 7373 ssh2
+Apr  27 21:52:39 server sshd[50861]: Accepted password for user1 from 10.0.0.1 port 21772 ssh2
+Apr  27 21:54:34 server sshd[20036]: Accepted password for user2 from 172.16.0.10 port 62371 ssh2
+Apr  27 21:54:42 server sshd[95330]: Accepted password for developer from 10.0.0.2 port 59153 ssh2
+Apr  27 21:57:08 server sshd[17854]: Accepted password for admin from 172.16.0.11 port 10809 ssh2
+Apr  27 21:57:45 server sshd[67410]: Accepted password for guest from 192.168.1.11 port 42832 ssh2
+Apr  27 21:59:14 server sshd[58900]: Accepted password for user2 from 172.16.0.10 port 7001 ssh2
+Apr  27 22:02:28 server sshd[9311]: Accepted password for sysadmin from 10.0.0.3 port 13688 ssh2
+Apr  27 22:02:35 server sshd[74769]: Accepted password for user1 from 10.0.0.3 port 2115 ssh2
+Apr  27 22:02:50 server sshd[58919]: Accepted password for root from 10.0.0.2 port 14352 ssh2
+Apr  27 22:03:11 server sshd[35025]: Accepted password for guest from 172.16.0.11 port 55448 ssh2
+Apr  27 22:04:54 server sshd[7066]: Accepted password for user2 from 192.168.1.10 port 40466 ssh2
+Apr  27 22:06:15 server sshd[5655]: Accepted password for admin from 192.168.1.11 port 16100 ssh2
+Apr  27 22:06:54 server sshd[48545]: Accepted password for sysadmin from 192.168.1.10 port 42761 ssh2
+Apr  27 22:08:07 server sshd[43419]: Accepted password for user1 from 192.168.1.12 port 61993 ssh2
+Apr  27 22:10:08 server sshd[50561]: Accepted password for testuser from 10.0.0.1 port 32904 ssh2
+Apr  27 22:11:09 server sshd[12462]: Failed password for invalid user admin from 192.168.1.11 port 12128 ssh2
+Apr  27 22:12:06 server sshd[10788]: Accepted password for guest from 172.16.0.11 port 18480 ssh2
